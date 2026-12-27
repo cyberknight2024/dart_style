@@ -83,3 +83,54 @@ d:
 e:
 
 statement;
+>>> Split before a labeled body (#1863).
+{
+  if (ok) a: {;}
+  for (;;) b: {;}
+  for (i in items) c: {;}
+  for (var j in items) d: {;}
+  while (ok) e: {;}
+}
+<<< 3.7
+{
+  if (ok)
+    a:
+    {
+      ;
+    }
+  for (;;)
+    b:
+    {
+      ;
+    }
+  for (i in items)
+    c:
+    {
+      ;
+    }
+  for (var j in items)
+    d:
+    {
+      ;
+    }
+  while (ok)
+    e:
+    {
+      ;
+    }
+}
+>>> Nested labeled body with multiple labels and a single statement.
+{
+  {
+    while (ok) a: b: run();
+  }
+}
+<<< 3.7
+{
+  {
+    while (ok)
+      a:
+      b:
+      run();
+  }
+}

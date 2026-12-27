@@ -10,6 +10,7 @@
 * Don't remove the space between a `<` operator symbol and type arguments, as
   in `#< <int>(1)`. Removing it turned `#<` into the `<<` operator symbol
   `#<<` and produced code that no longer compiles (#1916).
+* Split before labeled statements in `if`, `for`, and `while` bodies (#1863).
 
 ### Internal changes
 

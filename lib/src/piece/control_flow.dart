@@ -18,6 +18,12 @@ final class ControlFlowPiece extends Piece {
 
   void add(Piece header, Piece statement, {required bool isBlock}) {
     _sections.add(_Section(header, statement, isBlock));
+
+    // A labeled body puts the label and statement on separate lines. Split
+    // before the body so its first line starts at the correct indentation.
+    if (_isStatement && !isBlock && statement.containsHardNewline) {
+      pin(State.split);
+    }
   }
 
   @override
